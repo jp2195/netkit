@@ -1,5 +1,5 @@
-// Package logging builds the one slog.Logger each vantage daemon logs
-// through, from the log_level and log_format keys all three configs share.
+// Package logging builds the one slog.Logger each daemon logs through, from
+// the log_level and log_format keys every config shares.
 //
 // It lives in one package so the three daemons cannot disagree about what
 // the keys accept: a value one daemon takes and another rejects would make

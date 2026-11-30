@@ -54,7 +54,7 @@ func TestRegisterExportsOneSeries(t *testing.T) {
 	defer swap(&Version, "v9")()
 	defer swap(&Revision, "rev9")()
 	reg := prometheus.NewRegistry()
-	if err := Register(reg, "writer"); err != nil {
+	if err := Register(reg, "vantage", "writer"); err != nil {
 		t.Fatal(err)
 	}
 	want := `
@@ -67,7 +67,7 @@ vantage_build_info{component="writer",goversion="` + runtime.Version() + `",revi
 	}
 	// A second Register of the same component is a no-op, not an error:
 	// run() is called more than once per process by the daemons' tests.
-	if err := Register(reg, "writer"); err != nil {
+	if err := Register(reg, "vantage", "writer"); err != nil {
 		t.Errorf("second Register: %v", err)
 	}
 }

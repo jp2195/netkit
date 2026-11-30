@@ -6,7 +6,7 @@ import (
 
 	"github.com/nats-io/nats.go"
 
-	"github.com/jp2195/vantage/natsutil/natstest"
+	"github.com/jp2195/netkit/natsutil/natstest"
 )
 
 func TestValidate(t *testing.T) {

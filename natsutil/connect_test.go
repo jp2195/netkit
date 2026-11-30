@@ -10,10 +10,10 @@ import (
 	"github.com/nats-io/nats.go"
 	"github.com/nats-io/nats.go/jetstream"
 
-	"github.com/jp2195/vantage/natstls"
-	"github.com/jp2195/vantage/natsutil"
-	"github.com/jp2195/vantage/natsutil/natstest"
-	"github.com/jp2195/vantage/secret"
+	"github.com/jp2195/netkit/natstls"
+	"github.com/jp2195/netkit/natsutil"
+	"github.com/jp2195/netkit/natsutil/natstest"
+	"github.com/jp2195/netkit/secret"
 )
 
 // TestConnectTLS is a falsification set, run as one table against

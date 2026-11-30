@@ -1,6 +1,6 @@
 // Package redact keeps a connection string's credentials out of the logs
-// and errors both vantage-collector and vantage-writer produce when they
-// fail to reach NATS or ClickHouse. Both daemons' configs (collector.Config.
+// and errors a daemon produces when it fails to reach NATS or ClickHouse.
+// The examples below come from Vantage, the first service to use it: Both daemons' configs (collector.Config.
 // NatsURL; sink.Config.NatsURL, sink.Config.ClickHouseDSN) accept plain
 // userinfo URLs -- the dev stack's own default ClickHouseDSN literally is
 // one, clickhouse://vantage:vantage@127.0.0.1:9000/vantage -- and a startup

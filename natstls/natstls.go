@@ -1,4 +1,4 @@
-// Package natstls carries the TLS material a vantage process presents to
+// Package natstls carries the TLS material a process presents to
 // NATS, as file paths rather than inline PEM.
 //
 // It is a leaf package on purpose. natsutil is the obvious home -- Connect

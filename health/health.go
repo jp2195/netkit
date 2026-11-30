@@ -22,13 +22,14 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"github.com/jp2195/vantage/buildinfo"
-	"github.com/jp2195/vantage/redact"
+	"github.com/jp2195/netkit/buildinfo"
+	"github.com/jp2195/netkit/redact"
 )
 
 // MetricsMux builds the mux a daemon's metrics listener serves: /metrics,
-// /healthz and /readyz (ready decides the latter). component labels the
-// vantage_build_info gauge.
+// /healthz and /readyz (ready decides the latter). namespace and component
+// name and label the build-info gauge: ("vantage", "writer") serves
+// vantage_build_info{component="writer"}.
 //
 // /metrics serves the default registry -- where every package-level metric
 // in this project and the Go runtime's collectors live -- together with a
@@ -36,9 +37,9 @@ import (
 // private registry is what lets a daemon's tests call run more than once in
 // one process: nothing built here touches the default registry, so a second
 // mux cannot collide with the first.
-func MetricsMux(component string, ready Check, extra ...prometheus.Collector) (*http.ServeMux, error) {
+func MetricsMux(namespace, component string, ready Check, extra ...prometheus.Collector) (*http.ServeMux, error) {
 	reg := prometheus.NewRegistry()
-	if err := buildinfo.Register(reg, component); err != nil {
+	if err := buildinfo.Register(reg, namespace, component); err != nil {
 		return nil, err
 	}
 	for _, c := range extra {

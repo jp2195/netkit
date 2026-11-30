@@ -1,7 +1,7 @@
-// Package secret holds the operator-supplied credentials this tree carries
-// -- vantage-writer's ClickHouse DSN, both daemons' NATS URL, and
-// vantage-api's bearer tokens -- in types that cannot be printed by
-// accident.
+// Package secret holds operator-supplied credentials -- a ClickHouse DSN, a
+// NATS URL, API bearer tokens -- in types that cannot be printed by
+// accident. (The design notes below were written against Vantage, the
+// first service to use this package.)
 //
 // # Why a type, not just a renderer
 //
@@ -174,7 +174,7 @@ import (
 
 	"gopkg.in/yaml.v3"
 
-	"github.com/jp2195/vantage/redact"
+	"github.com/jp2195/netkit/redact"
 )
 
 // ClickHouseDSN is a clickhouse-go DSN

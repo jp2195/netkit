@@ -191,7 +191,7 @@ func TestNATSFollowsTheConnectionState(t *testing.T) {
 func TestMetricsMuxServesAllThree(t *testing.T) {
 	extra := prometheus.NewCounter(prometheus.CounterOpts{Name: "vantage_test_extra_total", Help: "x"})
 	extra.Add(3)
-	mux, err := MetricsMux("writer", func(context.Context) error { return errors.New("nats: connection is RECONNECTING") }, extra)
+	mux, err := MetricsMux("vantage", "writer", func(context.Context) error { return errors.New("nats: connection is RECONNECTING") }, extra)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -223,7 +223,7 @@ func TestMetricsMuxServesAllThree(t *testing.T) {
 	}
 	// A second mux in the same process -- every daemon test that calls run
 	// twice builds one -- must not collide with the first.
-	if _, err := MetricsMux("writer", func(context.Context) error { return nil }); err != nil {
+	if _, err := MetricsMux("vantage", "writer", func(context.Context) error { return nil }); err != nil {
 		t.Errorf("second MetricsMux: %v", err)
 	}
 }

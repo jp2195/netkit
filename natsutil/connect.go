@@ -3,9 +3,9 @@ package natsutil
 import (
 	"github.com/nats-io/nats.go"
 
-	"github.com/jp2195/vantage/natstls"
-	"github.com/jp2195/vantage/redact"
-	"github.com/jp2195/vantage/secret"
+	"github.com/jp2195/netkit/natstls"
+	"github.com/jp2195/netkit/redact"
+	"github.com/jp2195/netkit/secret"
 )
 
 // Connect dials NATS from an operator-supplied URL.

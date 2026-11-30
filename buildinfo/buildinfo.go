@@ -1,12 +1,12 @@
-// Package buildinfo says which build of vantage is running: the version and
+// Package buildinfo says which build of a service is running: the version and
 // revision stamped in at link time, the Go toolchain that compiled it, and
-// the vantage_build_info gauge that exports all three to Prometheus.
+// the <namespace>_build_info gauge that exports all three to Prometheus.
 //
 // Both vars are set with -ldflags, which is how the Makefile and every
 // Dockerfile build the binaries:
 //
-//	go build -ldflags "-X github.com/jp2195/vantage/buildinfo.Version=v0.1.0 \
-//	    -X github.com/jp2195/vantage/buildinfo.Revision=$(git rev-parse HEAD)"
+//	go build -ldflags "-X github.com/jp2195/netkit/buildinfo.Version=v0.1.0 \
+//	    -X github.com/jp2195/netkit/buildinfo.Revision=$(git rev-parse HEAD)"
 //
 // A build that sets neither still reports something useful: Version stays
 // "dev", and Revision falls back to the vcs.revision the go command stamps
@@ -71,17 +71,20 @@ func Line(binary string) string {
 	return fmt.Sprintf("%s %s (%s, %s)", binary, Version, Rev(), runtime.Version())
 }
 
-// Register adds vantage_build_info{component,version,revision,goversion} 1 to
-// reg. component names the daemon ("collector", "writer", "api"), so one
-// Prometheus can tell which build each of its targets is running.
+// Register adds <namespace>_build_info{component,version,revision,goversion} 1
+// to reg. namespace is the service's metric prefix ("vantage" gives
+// vantage_build_info); component names the daemon ("collector", "writer",
+// "api"), so one Prometheus can tell which build each of its targets is
+// running.
 //
 // Registering the same component twice on one registry is not an error, so
 // a caller that cannot easily tell whether it already has (a daemon's run,
 // called more than once by its tests) need not track it.
-func Register(reg prometheus.Registerer, component string) error {
+func Register(reg prometheus.Registerer, namespace, component string) error {
 	g := prometheus.NewGauge(prometheus.GaugeOpts{
-		Name: "vantage_build_info",
-		Help: "Always 1; the labels say which build of which component is running.",
+		Namespace: namespace,
+		Name:      "build_info",
+		Help:      "Always 1; the labels say which build of which component is running.",
 		ConstLabels: prometheus.Labels{
 			"component": component,
 			"version":   Version,
