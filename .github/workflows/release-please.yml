@@ -1,0 +1,25 @@
+# Release Please reads Conventional Commits on main and keeps one release
+# pull request open. Merging it tags vX.Y.Z, which is all a Go module needs
+# to be published: the module proxy fetches the tag on first request.
+#
+# A breaking change (feat!: or a BREAKING CHANGE footer) bumps the major
+# version, and from v2 on the module path must gain the /vN suffix.
+name: release-please
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json

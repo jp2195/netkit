@@ -1,0 +1,39 @@
+// Dependency updates, weekly, for Go modules and GitHub Actions. Same policy
+// as Vantage: a version is proposed only after 7 days, security fixes skip
+// the wait, minor/patch updates are grouped, and nothing merges on its own.
+//
+// Keep netkit's dependency versions at or below Vantage's: a newer
+// requirement here raises the same dependency in every service that
+// imports netkit.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+    'helpers:pinGitHubActionDigests',
+    ':dependencyDashboard',
+  ],
+  schedule: ['before 6am on monday'],
+  timezone: 'America/New_York',
+  minimumReleaseAge: '7 days',
+  internalChecksFilter: 'strict',
+  prConcurrentLimit: 10,
+  automerge: false,
+  postUpdateOptions: ['gomodTidy'],
+  vulnerabilityAlerts: {
+    schedule: ['at any time'],
+    minimumReleaseAge: null,
+  },
+  osvVulnerabilityAlerts: true,
+  packageRules: [
+    {
+      matchManagers: ['gomod'],
+      matchUpdateTypes: ['minor', 'patch', 'digest'],
+      groupName: 'Go modules (minor and patch)',
+    },
+    {
+      matchManagers: ['github-actions'],
+      matchUpdateTypes: ['minor', 'patch', 'digest', 'pinDigest'],
+      groupName: 'GitHub Actions (minor and patch)',
+    },
+  ],
+}
