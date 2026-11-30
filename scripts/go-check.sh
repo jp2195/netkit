@@ -3,11 +3,10 @@
 # tests -- as one command with one line of output.
 #
 # It exists because `go build ./...` is a command that reports success for
-# doing nothing. Run from a subdirectory with no Go files in it (ui/, deploy/,
-# docs/) it prints `go: warning: "./..." matched no packages` and EXITS 0. On
-# this repo that has fooled four different agents, three of them after being
-# warned about it in writing, because the warning goes to stderr and the exit
-# code -- the thing everyone actually checks -- says the build passed.
+# doing nothing. Run from a subdirectory with no Go files in it, it prints
+# `go: warning: "./..." matched no packages` and EXITS 0. That is easy to
+# miss, because the warning goes to stderr and the exit code -- the thing
+# everyone actually checks -- says the build passed.
 #
 # Two defenses, because being right by construction is not the same as staying
 # right: this script cd's to the repo root so the wrong-directory case cannot
