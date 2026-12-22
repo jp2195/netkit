@@ -44,7 +44,9 @@ make test    # the same tests with the race detector, as CI runs them
 ## Versioning
 
 Semantic versioning, released by Release Please from Conventional Commits.
-A breaking change to any exported identifier needs a major version bump.
+Before v1, a breaking change to an exported identifier bumps the minor version
+(v0.1.0 to v0.2.0), as a new feature does. From v1, it needs a new major
+version.
 
 ## License
 
